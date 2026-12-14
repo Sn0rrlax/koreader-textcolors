@@ -44,3 +44,6 @@ Changing the text color re-lays out the book, which can take a moment on long bo
 
 ## Compatibility
 Tested with KOReader 2026.07.1.
+
+## License
+MIT, see [LICENSE](LICENSE).
