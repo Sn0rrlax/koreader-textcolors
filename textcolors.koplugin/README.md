@@ -1,0 +1,38 @@
+# Text & background colors (KOReader plugin)
+
+Pick your own text and page colors for reflowable books (EPUB, FB2, MOBI, AZW3, HTML, TXT, DOCX…).
+PDFs, DjVu, comics (CBZ) and the KOReader menus are left untouched.
+
+## Install on a Kobo (e.g. Libra Colour)
+1. Connect the Kobo to your computer with USB.
+2. Copy the whole `textcolors.koplugin` folder into `.adds/koreader/plugins/` on the Kobo.
+   (`.adds` is a hidden folder; turn on "show hidden files" if you don't see it.)
+3. Eject, open KOReader, then restart KOReader (top menu → ☰ → Exit → Restart KOReader).
+4. Make sure **Settings (gear) → Screen → Color rendering** is on, or colors show as gray.
+
+## Use
+Open a book, tap the top of the screen, go to the **document tab** (second icon) →
+**Text & background colors**:
+
+- **Use custom colors**: on/off for all books.
+- **Use them in this book**: turn them off for a single book.
+- **Choose colors…** opens the picker:
+  - A live preview with a contrast rating at the top.
+  - Tap **Text** or **Background** to choose which one you are editing, then tap a swatch.
+  - Fine-tune with **Hue / Saturation / Brightness** buttons.
+  - **Hex…** types an exact color, **Swap** exchanges text and background,
+    **Themes…** has ready-made themes, and lets you save your own (long-press ★ themes to delete).
+  - **Apply** saves and repaints the book.
+- **Night mode**: by default night mode just inverts the page like normal.
+  Turn on **Use custom colors in night mode** and pick separate night colors;
+  they show on screen exactly as picked.
+- **Recolor all text**: also recolors headings, links and text the book colors itself.
+- **Color the status bar too**: paints the bottom status bar with the page background.
+
+Gestures: **Settings → Taps and gestures → Gesture manager** offers two actions:
+"Toggle custom text & background colors" and "Choose text & background colors".
+
+## Tips for color e-ink
+Light, muted backgrounds with dark text read best. The contrast line in the
+picker helps; aim for "good" (4.5:1) or better.
+Changing the text color re-lays out the book, which can take a moment on long books.
