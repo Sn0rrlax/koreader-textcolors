@@ -102,6 +102,8 @@ local ColorPicker = InputContainer:extend{
     callback = nil,          -- function(text, bg) on Apply
     get_custom_themes = nil, -- function() -> list of {name, text, bg}
     save_custom_themes = nil, -- function(list)
+    palette = "calm",        -- swatch set shown first: "calm" or "vivid"
+    on_palette_change = nil, -- function(name), to remember the choice
 }
 
 function ColorPicker:init()
@@ -109,6 +111,7 @@ function ColorPicker:init()
     self.bg = util.normalize(self.bg) or "#FFFFFF"
     self.orig_text, self.orig_bg = self.text, self.bg
     self.target = "text" -- which color the palette and sliders edit: "text" or "bg"
+    if not util.PALETTES[self.palette] then self.palette = "calm" end
     self.hsv = {}
     self:syncHSV("text")
     self:syncHSV("bg")
@@ -238,7 +241,7 @@ function ColorPicker:buildPalette(inner_w)
     local current = self[self.target]
     local group = VerticalGroup:new{ align = "center" }
     local row
-    for i, hex in ipairs(util.PALETTE) do
+    for i, hex in ipairs(util.PALETTES[self.palette]) do
         if (i - 1) % cols == 0 then
             if row then
                 table.insert(group, row)
@@ -358,6 +361,27 @@ function ColorPicker:build()
         }},
     }
 
+    local palette_names = { calm = _("Calm colors"), vivid = _("Vivid colors") }
+    local palette_row = {}
+    for __, name in ipairs(util.PALETTE_ORDER) do
+        table.insert(palette_row, {
+            text = palette_names[name] or name,
+            font_bold = false,
+            font_size = 18,
+            checked_func = function() return self.palette == name end,
+            callback = function()
+                if self.palette == name then return end
+                self.palette = name
+                if self.on_palette_change then self.on_palette_change(name) end
+                self:update()
+            end,
+        })
+    end
+    local palette_switch = ButtonTable:new{
+        width = floor(inner_w * 0.8),
+        show_parent = self,
+        buttons = { palette_row },
+    }
     local palette = self:buildPalette(inner_w)
 
     local action_buttons = ButtonTable:new{
@@ -408,6 +432,8 @@ function ColorPicker:build()
         vspan,
         target_buttons,
         vspan,
+        palette_switch,
+        VerticalSpan:new{ width = Size.padding.default },
         palette,
         vspan,
         self:buildAdjustRow(inner_w, _("Hue"), "h", 5, 30, "°"),
@@ -457,16 +483,22 @@ function ColorPicker:showThemes()
             row = {}
         end
     end
-    for __, theme in ipairs(util.THEMES) do
-        add({
-            text = _(theme.name),
-            callback = function()
-                UIManager:close(dialog)
-                self:applyTheme(theme)
-            end,
-        })
+    local function addThemes(list)
+        for __, theme in ipairs(list) do
+            add({
+                text = _(theme.name),
+                callback = function()
+                    UIManager:close(dialog)
+                    self:applyTheme(theme)
+                end,
+            })
+        end
+        flush()
     end
-    flush()
+    addThemes(util.THEMES)
+    -- section heading (a disabled button reads as a label)
+    table.insert(buttons, {{ text = _("Vivid"), enabled = false }})
+    addThemes(util.VIVID_THEMES)
 
     local custom = self.get_custom_themes and self.get_custom_themes() or {}
     for idx, theme in ipairs(custom) do

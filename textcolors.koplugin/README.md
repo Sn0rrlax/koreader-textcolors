@@ -19,9 +19,11 @@ Open a book, tap the top of the screen, go to the **document tab** (second icon)
 - **Choose colors…** opens the picker:
   - A live preview with a contrast rating at the top.
   - Tap **Text** or **Background** to choose which one you are editing, then tap a swatch.
+  - Switch between **Calm colors** (soft, muted tones) and **Vivid colors** (stronger tones
+    that still show clearly on color e-ink). The picker remembers which set you used last.
   - Fine-tune with **Hue / Saturation / Brightness** buttons.
   - **Hex…** types an exact color, **Swap** exchanges text and background,
-    **Themes…** has ready-made themes, and lets you save your own (long-press ★ themes to delete).
+    **Themes…** has ready-made calm and vivid themes, and lets you save your own (long-press ★ themes to delete).
   - **Apply** saves and repaints the book.
 - **Night mode**: by default night mode just inverts the page like normal.
   Turn on **Use custom colors in night mode** and pick separate night colors;
@@ -33,6 +35,8 @@ Gestures: **Settings → Taps and gestures → Gesture manager** offers two acti
 "Toggle custom text & background colors" and "Choose text & background colors".
 
 ## Tips for color e-ink
-Light, muted backgrounds with dark text read best. The contrast line in the
+Color e-ink makes every color look duller than on a phone, so if the calm set looks too
+subtle on your device, try the vivid set or press Saturation +10 a few times.
+Light, muted backgrounds with dark text read best for long sessions. The contrast line in the
 picker helps; aim for "good" (4.5:1) or better.
 Changing the text color re-lays out the book, which can take a moment on long books.

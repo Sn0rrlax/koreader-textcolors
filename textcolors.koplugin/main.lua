@@ -47,6 +47,7 @@ local function defaultSettings()
         override_all_text = true,  -- also recolor text the book styles itself (headings, links...)
         color_status_bar = true,   -- paint KOReader's bottom status bar with the page colors
         custom_themes = {},
+        palette = "calm",          -- swatch set the picker opens with
     }
 end
 
@@ -298,6 +299,11 @@ function TextColors:showPicker(night)
         end,
         save_custom_themes = function(list)
             s.custom_themes = list
+            self:saveSettings()
+        end,
+        palette = s.palette,
+        on_palette_change = function(name)
+            s.palette = name
             self:saveSettings()
         end,
         callback = function(text, bg)

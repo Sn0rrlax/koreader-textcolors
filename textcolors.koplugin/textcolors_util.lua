@@ -124,20 +124,38 @@ function util.contrast(a, b)
     return (la + 0.05) / (lb + 0.05)
 end
 
--- Swatches shown in the picker: 8 per row.
--- Chosen to look reasonable on Kaleido color e-ink (muted, not too saturated).
-util.PALETTE = {
-    -- neutrals
-    "#FFFFFF", "#F0F0F0", "#DDDDDD", "#BBBBBB", "#888888", "#555555", "#222222", "#000000",
-    -- warm paper tones
-    "#FFF8E7", "#F8F4EA", "#F4ECD8", "#EADBC0", "#D9CBB0", "#F7E6E6", "#FBE3CF", "#FFF2B3",
-    -- cool paper tones
-    "#E6F0E0", "#D5E6CC", "#E3ECF5", "#CFE0F0", "#EAE4F2", "#DDF2F0", "#E8EEDD", "#C9D6C9",
-    -- inks
-    "#3B2F1E", "#5B4636", "#6B3E26", "#4A1E1E", "#1E3A2B", "#1F2A44", "#2B2B40", "#333F4F",
-    -- dark backgrounds / light inks (for dark themes)
-    "#101010", "#2B2118", "#14201A", "#101826", "#C8D3E0", "#BFD8C4", "#D9CBB0", "#E0E0E0",
+-- Swatch sets shown in the picker, 8 per row.
+-- "calm": muted tones, easiest on the eyes for long reading.
+-- "vivid": stronger colors that still show clearly on Kaleido color e-ink,
+--          whose color filter makes everything look less saturated.
+util.PALETTES = {
+    calm = {
+        -- neutrals
+        "#FFFFFF", "#F0F0F0", "#DDDDDD", "#BBBBBB", "#888888", "#555555", "#222222", "#000000",
+        -- warm paper tones
+        "#FFF8E7", "#F8F4EA", "#F4ECD8", "#EADBC0", "#D9CBB0", "#F7E6E6", "#FBE3CF", "#FFF2B3",
+        -- cool paper tones
+        "#E6F0E0", "#D5E6CC", "#E3ECF5", "#CFE0F0", "#EAE4F2", "#DDF2F0", "#E8EEDD", "#C9D6C9",
+        -- inks
+        "#3B2F1E", "#5B4636", "#6B3E26", "#4A1E1E", "#1E3A2B", "#1F2A44", "#2B2B40", "#333F4F",
+        -- dark backgrounds / light inks (for dark themes)
+        "#101010", "#2B2118", "#14201A", "#101826", "#C8D3E0", "#BFD8C4", "#D9CBB0", "#E0E0E0",
+    },
+    vivid = {
+        -- light, clearly tinted backgrounds
+        "#FFE9A8", "#FFD89B", "#FFC9B5", "#FFC2D1", "#E8C8F5", "#C9D4FF", "#BDE3FF", "#B8F0E0",
+        -- stronger backgrounds
+        "#FFE066", "#FFB870", "#FF9E8A", "#FF9EC4", "#C99CF0", "#8FB3FF", "#7FD4F5", "#8EE6A0",
+        -- bright colors (headline-strength text, bold backgrounds)
+        "#E53935", "#FB8C00", "#F9A825", "#43A047", "#00897B", "#1E88E5", "#5E35B1", "#D81B60",
+        -- deep colored inks, readable as body text on light backgrounds
+        "#B71C1C", "#BF360C", "#827717", "#1B5E20", "#006064", "#0D47A1", "#311B92", "#880E4F",
+        -- deep colored backgrounds, for dark themes
+        "#4A1010", "#4A2A00", "#0F3D20", "#003C40", "#0B2559", "#2E1260", "#5A0F36", "#26323F",
+    },
 }
+util.PALETTE_ORDER = { "calm", "vivid" }
+util.PALETTE = util.PALETTES.calm -- kept for compatibility
 util.PALETTE_COLUMNS = 8
 
 -- Built-in themes: { name, text, bg }
@@ -154,6 +172,22 @@ util.THEMES = {
     { name = "Night sepia",     text = "#D9CBB0", bg = "#2B2118" },
     { name = "Midnight blue",   text = "#C8D3E0", bg = "#101826" },
     { name = "Forest night",    text = "#BFD8C4", bg = "#14201A" },
+}
+
+-- Vivid themes, listed after the calm ones
+util.VIVID_THEMES = {
+    { name = "Sunshine",        text = "#4A2A00", bg = "#FFE9A8" },
+    { name = "Peach",           text = "#5A0F36", bg = "#FFC9B5" },
+    { name = "Rose",            text = "#4A1010", bg = "#FFC2D1" },
+    { name = "Lilac",           text = "#2E1260", bg = "#E8C8F5" },
+    { name = "Ocean",           text = "#0B2559", bg = "#BDE3FF" },
+    { name = "Mint",            text = "#0F3D20", bg = "#B8F0E0" },
+    { name = "Lemon",           text = "#0B2559", bg = "#FFE066" },
+    { name = "Coral",           text = "#2E1260", bg = "#FF9E8A" },
+    { name = "Deep ocean",      text = "#BDE3FF", bg = "#0B2559" },
+    { name = "Grape night",     text = "#E8C8F5", bg = "#2E1260" },
+    { name = "Wine night",      text = "#FFC2D1", bg = "#5A0F36" },
+    { name = "Forest glow",     text = "#B8F0E0", bg = "#0F3D20" },
 }
 
 util.DEFAULT_DAY = { text = "#5B4636", bg = "#F4ECD8" }
